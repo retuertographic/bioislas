@@ -1,0 +1,92 @@
+/**
+ * Datos generales de Bioislas Gourmet.
+ *
+ * Todo lo que va entre corchetes es dato PENDIENTE de confirmar por el cliente
+ * (ver "Pendiente" en docs/research/Bio_Islas_web_y_marca.pdf). Al rellenar
+ * `tel`/`whatsapp` los botones de llamada y WhatsApp pasan a marcar directamente.
+ */
+
+export type ContactChannel = {
+  label: string;
+  description: string;
+  /** Texto visible del teléfono. */
+  phoneDisplay: string;
+  /** Número en formato internacional sin espacios (p. ej. "+34928000000"). Vacío = pendiente. */
+  tel: string;
+  email: string;
+};
+
+export const site = {
+  name: "Bioislas Gourmet",
+  shortName: "Bioislas",
+  url: "https://bioislasgourmet.es",
+  tagline: "El producto adecuado, en el momento necesario.",
+  description:
+    "Desde 2009 seleccionamos producto de alta gama de seis casas de referencia y lo servimos a hoteles de cinco estrellas y restaurantes de alto nivel en Canarias.",
+  foundingYear: 2009,
+  region: "Canarias",
+
+  // ——— Datos legales (PENDIENTES) ———
+  legal: {
+    company: "[Razón social de Bioislas Gourmet]",
+    cif: "[CIF]",
+    address: "[Dirección social]",
+    registry: "[Datos de inscripción en el Registro Mercantil]",
+    email: "[correo@bioislasgourmet.es]",
+  },
+
+  address: {
+    street: "[Dirección]",
+    postalCode: "[C. P.]",
+    locality: "[Localidad]",
+    region: "Canarias",
+    country: "ES",
+  },
+
+  hours: "[Horario de atención]",
+
+  /** Número de WhatsApp en formato internacional sin "+" (p. ej. "34600000000"). Vacío = pendiente. */
+  whatsapp: "",
+
+  /**
+   * Endpoint opcional para los formularios (Formspree, Getform, Make, etc.).
+   * Si queda vacío, el formulario abre el gestor de correo con el mensaje ya redactado.
+   */
+  formEndpoint: "",
+
+  contacts: {
+    comercial: {
+      label: "Comercial",
+      description: "Nuevos clientes, información y condiciones.",
+      phoneDisplay: "[Teléfono comercial]",
+      tel: "",
+      email: "[comercial@bioislasgourmet.es]",
+    },
+    logistica: {
+      label: "Logística",
+      description: "Pedidos y entregas.",
+      phoneDisplay: "[Teléfono logística]",
+      tel: "",
+      email: "[logistica@bioislasgourmet.es]",
+    },
+  } satisfies Record<string, ContactChannel>,
+} as const;
+
+export const mainNav = [
+  { href: "/", label: "Inicio" },
+  { href: "/sobre-nosotros/", label: "Sobre nosotros" },
+  { href: "/proveedores/", label: "Proveedores" },
+  { href: "/contacto/", label: "Contacto" },
+] as const;
+
+export const legalNav = [
+  { href: "/aviso-legal/", label: "Aviso legal" },
+  { href: "/privacidad/", label: "Privacidad" },
+  { href: "/cookies/", label: "Cookies" },
+  { href: "/portal-transparencia/", label: "Portal de Transparencia" },
+] as const;
+
+/** Devuelve true si el valor sigue siendo un marcador "[...]" pendiente. */
+export function isPending(value: string): boolean {
+  return value.trim() === "" || /^\[.*\]$/.test(value.trim());
+}

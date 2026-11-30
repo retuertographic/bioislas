@@ -1,0 +1,321 @@
+@import "tailwindcss";
+
+/*
+ * Paleta de marca Bioislas (manual de marca):
+ *   #474945 gris carbón · #E1E7DA niebla · #71D817 verde · #BFED8A verde claro
+ * Para cumplir WCAG 2.2 AA el verde de marca se usa como fondo o decoración;
+ * los textos en verde usan tonos oscurecidos del mismo matiz (≥ 4,5:1).
+ */
+@theme {
+  --color-carbon: #474945;
+  --color-ink: #2b2d29;
+  --color-mist: #e1e7da;
+  --color-paper: #f6f8f3;
+  --color-brand: #71d817;
+  --color-brand-soft: #bfed8a;
+  --color-brand-ink: #1c2a12;
+  --color-leaf: #3b7d0c; /* 5,09:1 sobre blanco */
+  --color-leaf-deep: #2f650a; /* 5,57:1 sobre niebla */
+  --color-muted: #5f6359; /* 6,15:1 sobre blanco */
+
+  --font-sans: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+
+  --container-site: 76rem;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+  body {
+    background: #fff;
+    color: var(--color-carbon);
+    font-family: var(--font-sans);
+    line-height: 1.65;
+    text-rendering: optimizeLegibility;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    color: var(--color-ink);
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  a {
+    color: inherit;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-leaf);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  ::selection {
+    background: var(--color-brand-soft);
+    color: var(--color-brand-ink);
+  }
+}
+
+@layer components {
+  .container-site {
+    width: 100%;
+    max-width: var(--container-site);
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+  @media (min-width: 768px) {
+    .container-site {
+      padding-inline: 2rem;
+    }
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--color-leaf);
+  }
+  .eyebrow::before {
+    content: "";
+    width: 2rem;
+    height: 2px;
+    background: var(--color-brand);
+  }
+
+  .headline {
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+  }
+  .headline em {
+    font-style: normal;
+    color: var(--color-leaf);
+  }
+
+  .rule-leaf {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    color: var(--color-brand);
+  }
+  .rule-leaf::before,
+  .rule-leaf::after {
+    content: "";
+    height: 1px;
+    flex: 1;
+    background: currentColor;
+    opacity: 0.6;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    min-height: 2.9rem;
+    padding: 0.7rem 1.5rem;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 0.92rem;
+    letter-spacing: 0.02em;
+    text-decoration: none;
+    transition:
+      background-color 0.2s,
+      color 0.2s,
+      border-color 0.2s,
+      transform 0.2s;
+    cursor: pointer;
+  }
+  .btn:active {
+    transform: translateY(1px);
+  }
+  .btn-primary {
+    background: var(--color-brand);
+    color: var(--color-brand-ink);
+  }
+  .btn-primary:hover {
+    background: var(--color-brand-soft);
+  }
+  .btn-outline {
+    border: 2px solid var(--color-carbon);
+    color: var(--color-ink);
+    background: transparent;
+  }
+  .btn-outline:hover {
+    background: var(--color-carbon);
+    color: #fff;
+  }
+  .btn-dark {
+    background: var(--color-carbon);
+    color: #fff;
+  }
+  .btn-dark:hover {
+    background: var(--color-ink);
+  }
+
+  .link-arrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-weight: 700;
+    color: var(--color-leaf);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+  }
+  .link-arrow:hover {
+    color: var(--color-leaf-deep);
+    text-decoration-thickness: 2px;
+  }
+
+  /* Foto con forma orgánica (diseños aceptados) */
+  .organic-photo {
+    position: relative;
+    isolation: isolate;
+  }
+  .organic-photo::before {
+    content: "";
+    position: absolute;
+    inset: -14px auto -14px -14px;
+    width: 100%;
+    border: 2px solid var(--color-brand);
+    border-right-width: 0;
+    border-radius: 58% 0 0 42% / 50% 0 0 50%;
+    z-index: -1;
+  }
+  .organic-photo > img {
+    border-radius: 58% 0 0 42% / 50% 0 0 50%;
+  }
+  @media (max-width: 767px) {
+    .organic-photo::before {
+      inset: auto -1px -12px -1px;
+      height: 100%;
+      width: auto;
+      border-width: 0 0 2px;
+      border-radius: 0 0 50% 50% / 0 0 18% 18%;
+    }
+    .organic-photo > img {
+      border-radius: 0 0 50% 50% / 0 0 18% 18%;
+    }
+  }
+
+  /* Texto legal */
+  .prose-legal h2 {
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin: 2.5rem 0 0.75rem;
+  }
+  .prose-legal h3 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin: 1.75rem 0 0.5rem;
+  }
+  .prose-legal p,
+  .prose-legal ul,
+  .prose-legal table {
+    margin-bottom: 1rem;
+  }
+  .prose-legal ul {
+    list-style: disc;
+    padding-left: 1.4rem;
+  }
+  .prose-legal li {
+    margin-bottom: 0.35rem;
+  }
+  .prose-legal a {
+    color: var(--color-leaf);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .prose-legal table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.92rem;
+  }
+  .prose-legal th,
+  .prose-legal td {
+    border: 1px solid var(--color-mist);
+    padding: 0.6rem 0.75rem;
+    text-align: left;
+    vertical-align: top;
+  }
+  .prose-legal th {
+    background: var(--color-paper);
+    color: var(--color-ink);
+  }
+
+  /* Formularios */
+  .field label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--color-ink);
+    margin-bottom: 0.35rem;
+  }
+  .field input,
+  .field select,
+  .field textarea {
+    width: 100%;
+    border: 1.5px solid #8a8e84; /* 3,4:1 — contraste de componentes UI */
+    border-radius: 0.6rem;
+    background: #fff;
+    padding: 0.75rem 0.9rem;
+    font: inherit;
+    color: var(--color-ink);
+  }
+  .field input:focus-visible,
+  .field select:focus-visible,
+  .field textarea:focus-visible {
+    border-color: var(--color-leaf);
+    outline: 3px solid var(--color-brand-soft);
+    outline-offset: 0;
+  }
+  .field [aria-invalid="true"] {
+    border-color: #b42318;
+  }
+  .field-error {
+    color: #b42318;
+    font-size: 0.82rem;
+    font-weight: 600;
+    margin-top: 0.3rem;
+  }
+}
+
+/* Banner de cookies (CookieConsent v3) con los colores de marca */
+#cc-main {
+  --cc-font-family: var(--font-sans);
+  --cc-btn-primary-bg: var(--color-carbon);
+  --cc-btn-primary-border-color: var(--color-carbon);
+  --cc-btn-primary-hover-bg: var(--color-ink);
+  --cc-btn-primary-hover-border-color: var(--color-ink);
+  --cc-btn-secondary-bg: var(--color-mist);
+  --cc-btn-secondary-border-color: var(--color-mist);
+  --cc-btn-secondary-color: var(--color-ink);
+  --cc-btn-secondary-hover-bg: var(--color-brand-soft);
+  --cc-btn-secondary-hover-border-color: var(--color-brand-soft);
+  --cc-toggle-on-bg: var(--color-leaf);
+  --cc-primary-color: var(--color-ink);
+  --cc-secondary-color: var(--color-carbon);
+  --cc-link-color: var(--color-leaf);
+}
