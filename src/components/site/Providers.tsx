@@ -14,8 +14,9 @@ export function ProviderLogo({ provider, className }: { provider: Provider; clas
       <img
         src={provider.logo}
         alt={`Logotipo de ${provider.name}`}
-        className={cn("max-h-24 w-auto object-contain", className)}
+        className={cn("max-h-28 w-auto object-contain mix-blend-multiply", className)}
         loading="lazy"
+        decoding="async"
       />
     );
   }
@@ -65,12 +66,20 @@ export function ProviderGrid({
             >
               <ProviderLogo provider={p} />
             </div>
+            <Heading
+              className={cn(
+                p.logo && !p.logoShowsName
+                  ? "mt-2 font-serif text-xl font-semibold tracking-[0.04em] text-ink"
+                  : "sr-only",
+              )}
+            >
+              {p.name}
+            </Heading>
             {showFamily && (
               <p className="mt-2 text-[0.72rem] font-bold tracking-[0.18em] text-leaf uppercase">
                 {familyLabel[p.family]}
               </p>
             )}
-            <Heading className="sr-only">{p.name}</Heading>
             <p className="mt-3 max-w-[18rem] text-[0.95rem] text-carbon">{p.tagline}</p>
             <Link
               href={`/proveedores/${p.slug}/`}

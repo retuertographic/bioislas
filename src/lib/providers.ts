@@ -6,8 +6,9 @@
  * con cada proveedor o catálogo. Las URL oficiales se han comprobado que
  * responden, pero deben confirmarse con el cliente.
  *
- * Logos: cuando se reciban, guardar en /public/img/proveedores/<slug>.svg (o .png/.webp)
- * y rellenar `logo`. Mientras tanto se muestra el nombre tipográfico.
+ * Logos: guardar en /public/img/proveedores/<slug>.(svg|webp|png) y rellenar `logo`
+ * (y `logoShowsName`). Sin logo se muestra el nombre tipográfico.
+ * Recibidos: Balfegó, Amélie.
  */
 
 export type ProviderFamily = "mar" | "tierra";
@@ -32,6 +33,8 @@ export type Provider = {
   formLead: string;
   url: string;
   logo?: string;
+  /** true si el logo ya incluye el nombre de la casa (si no, se muestra el nombre debajo). */
+  logoShowsName?: boolean;
   /** SEO */
   seoTitle: string;
   seoDescription: string;
@@ -54,6 +57,8 @@ export const providers: Provider[] = [
     ],
     formLead: "¿Te interesa el atún rojo Balfegó? Te enviamos información y condiciones.",
     url: "https://balfego.com/",
+    logo: "/img/proveedores/balfego.webp",
+    logoShowsName: true,
     seoTitle: "Atún rojo Balfegó en Canarias · Bioislas Gourmet",
     seoDescription:
       "Atún rojo Balfegó para hostelería en Canarias: origen Mediterráneo y trazabilidad de cada pieza. Pide información y condiciones.",
@@ -117,6 +122,9 @@ export const providers: Provider[] = [
     ],
     formLead: "¿Ostras Amélie en tu carta? Te informamos.",
     url: "https://huitresamelie.com/",
+    // Logo recibido en baja resolución (233×90 px): pedir versión vectorial.
+    logo: "/img/proveedores/amelie.png",
+    logoShowsName: false,
     seoTitle: "Ostras Amélie en Canarias · Bioislas Gourmet",
     seoDescription:
       "Ostras francesas Amélie para la alta cocina de Canarias. Tradición ostrícola renovada. Pide información.",

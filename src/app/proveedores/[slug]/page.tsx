@@ -66,7 +66,15 @@ export default async function ProviderPage({ params }: { params: Promise<Params>
               aria-hidden="true"
               className="flex aspect-square w-full max-w-[22rem] items-center justify-center rounded-full bg-white p-10 shadow-[0_30px_60px_-30px_rgba(43,45,41,0.35)] ring-2 ring-brand-soft ring-offset-8 ring-offset-paper"
             >
-              <ProviderLogo provider={p} className="text-center text-[2.6rem] sm:text-[3rem]" />
+              <div className="flex flex-col items-center gap-3">
+                <ProviderLogo
+                  provider={p}
+                  className="max-h-60 max-w-full text-center text-[2.6rem] sm:text-[3rem]"
+                />
+                {p.logo && !p.logoShowsName && (
+                  <span className="font-serif text-3xl font-semibold tracking-[0.04em] text-ink">{p.name}</span>
+                )}
+              </div>
             </div>
           </div>
         </div>
