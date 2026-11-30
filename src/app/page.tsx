@@ -8,6 +8,7 @@ import { ProviderGrid } from "@/components/site/Providers";
 import { ContactForm } from "@/components/site/ContactForm";
 import { EmailLink, PhoneLink } from "@/components/site/ContactBits";
 import { JsonLd, LeafDecor, Pillars, SectionHeading } from "@/components/site/Sections";
+import { withBase } from "@/lib/base";
 
 export const metadata: Metadata = {
   title: "Bioislas Gourmet · Producto de alta gama en Canarias",
@@ -67,7 +68,7 @@ export default function HomePage() {
           <div className="organic-photo order-1 md:order-2 md:py-10">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/img/plato-pescado.webp"
+              src={withBase("/img/plato-pescado.webp")}
               alt="Lomo de pescado a la brasa sobre espárragos verdes y crema, con brotes y flor comestible"
               width={449}
               height={520}
@@ -140,7 +141,7 @@ export default function HomePage() {
             <span aria-hidden="true" className="absolute -inset-3 -z-10 rounded-[2.5rem] border-2 border-brand-soft" />
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/img/plato-salmon.webp"
+              src={withBase("/img/plato-salmon.webp")}
               alt="Salmón marcado sobre quinoa con espárragos y salsas de acabado"
               width={444}
               height={560}

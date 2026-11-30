@@ -2,6 +2,7 @@
 
 import Script from "next/script";
 import { useEffect } from "react";
+import { withBase } from "@/lib/base";
 
 /**
  * Banner y panel de preferencias de cookies mediante un script de terceros:
@@ -59,7 +60,7 @@ function runConsent() {
             acceptNecessaryBtn: "Rechazar",
             showPreferencesBtn: "Configurar",
             footer:
-              '<a href="/cookies/">Política de cookies</a> <a href="/privacidad/">Privacidad</a>',
+              `<a href="${withBase("/cookies/")}">Política de cookies</a> <a href="${withBase("/privacidad/")}">Privacidad</a>`,
           },
           preferencesModal: {
             title: "Preferencias de cookies",
@@ -86,7 +87,7 @@ function runConsent() {
               },
               {
                 title: "Más información",
-                description: 'Consulta nuestra <a href="/cookies/">Política de cookies</a>.',
+                description: `Consulta nuestra <a href="${withBase("/cookies/")}">Política de cookies</a>.`,
               },
             ],
           },

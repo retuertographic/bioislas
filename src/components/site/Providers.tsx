@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight, Beef, Fish, Ham, Leaf, Shell } from "lucide-react";
 import { familyLabel, type Photo, type ProductIcon, type Provider } from "@/lib/providers";
 import { cn } from "@/lib/utils";
+import { withBase } from "@/lib/base";
 
 /**
  * Logo del proveedor. Mientras no lleguen los logos oficiales se muestra
@@ -12,7 +13,7 @@ export function ProviderLogo({ provider, className }: { provider: Provider; clas
     return (
       // eslint-disable-next-line @next/next/no-img-element
       <img
-        src={provider.logo}
+        src={withBase(provider.logo)}
         alt={`Logotipo de ${provider.name}`}
         className={cn("max-h-28 max-w-[78%] w-auto object-contain mix-blend-multiply", className)}
         loading="lazy"
@@ -112,7 +113,7 @@ export function ProductTile({ name, icon, image }: { name: string; icon: Product
         {image ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
-            src={image.src}
+            src={withBase(image.src)}
             alt={image.alt}
             width={image.width}
             height={image.height}

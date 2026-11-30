@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Search, Snowflake, Truck, Users } from "lucide-react";
 import { CtaBand, PageIntro, SectionHeading } from "@/components/site/Sections";
+import { withBase } from "@/lib/base";
 
 export const metadata: Metadata = {
   title: "Sobre nosotros · Bioislas Gourmet, desde 2009",
@@ -47,7 +48,7 @@ export default function AboutPage() {
             <span aria-hidden="true" className="absolute -inset-3 -z-10 rounded-[2.5rem] border-2 border-brand-soft" />
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/img/bowl-saludable.webp"
+              src={withBase("/img/bowl-saludable.webp")}
               alt="Bol de quinoa con tomate cherry, aguacate, pepino y brotes"
               width={384}
               height={720}

@@ -6,6 +6,7 @@ import { Footer } from "@/components/site/Footer";
 import { FloatingActions } from "@/components/site/FloatingActions";
 import { COOKIECONSENT_CSS, CookieConsent } from "@/components/site/CookieConsent";
 import { site } from "@/lib/site";
+import { withBase } from "@/lib/base";
 
 const montserrat = Montserrat({
   variable: "--font-montserrat",
@@ -33,9 +34,9 @@ export const metadata: Metadata = {
     type: "website",
     locale: "es_ES",
     siteName: site.name,
-    images: [{ url: "/img/plato-pescado.webp", width: 449, height: 520, alt: "Plato de alta cocina" }],
+    images: [{ url: withBase("/img/plato-pescado.webp"), width: 449, height: 520, alt: "Plato de alta cocina" }],
   },
-  icons: { icon: "/icon.svg" },
+  icons: { icon: withBase("/icon.svg") },
 };
 
 export const viewport: Viewport = {

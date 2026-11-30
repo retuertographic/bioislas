@@ -8,6 +8,7 @@ import { OutboundLink } from "@/components/site/OutboundLink";
 import { ContactForm } from "@/components/site/ContactForm";
 import { cn } from "@/lib/utils";
 import { Breadcrumbs, LeafDecor, SectionHeading } from "@/components/site/Sections";
+import { withBase } from "@/lib/base";
 
 type Params = { slug: string };
 
@@ -67,7 +68,7 @@ export default async function ProviderPage({ params }: { params: Promise<Params>
               <div className="overflow-hidden rounded-[2.5rem] rounded-tl-[7rem] bg-white shadow-[0_30px_60px_-30px_rgba(43,45,41,0.45)] ring-2 ring-brand-soft ring-offset-8 ring-offset-paper">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src={p.heroImage.src}
+                  src={withBase(p.heroImage.src)}
                   alt={p.heroImage.alt}
                   width={p.heroImage.width}
                   height={p.heroImage.height}
