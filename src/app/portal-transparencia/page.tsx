@@ -2,12 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { LegalPage, TableWrap } from "@/components/site/LegalPage";
 import { site } from "@/lib/site";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Portal de Transparencia · Bioislas Gourmet",
-  description: "Información institucional, económica y de ayudas públicas de Bioislas Gourmet.",
-  alternates: { canonical: "/portal-transparencia/" },
-};
+  description:
+    "Información institucional, económica y de ayudas públicas de Bioislas Gourmet.",
+  path: "/portal-transparencia/",
+});
 
 export default function TransparenciaPage() {
   const l = site.legal;

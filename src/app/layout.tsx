@@ -37,7 +37,7 @@ export const metadata: Metadata = {
     type: "website",
     locale: "es_ES",
     siteName: site.name,
-    images: [{ url: withBase("/img/inicio-cabecera.webp"), width: 870, height: 866, alt: "Plato de alta cocina con marisco" }],
+    images: [{ url: "/img/og/bioislas.jpg", width: 1200, height: 630, alt: "Bioislas Gourmet, producto de alta gama en Canarias" }],
   },
   icons: { icon: withBase("/icon.svg") },
 };

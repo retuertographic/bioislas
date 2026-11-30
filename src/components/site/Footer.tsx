@@ -4,6 +4,7 @@ import { Logo } from "./Logo";
 import { EmailLink, PhoneLink } from "./ContactBits";
 import { CookieSettingsButton } from "./CookieConsent";
 import { legalNav, mainNav, site } from "@/lib/site";
+import { ShareButtons } from "./ShareButtons";
 
 const linkCls = "underline-offset-4 hover:text-brand-soft hover:underline";
 
@@ -64,6 +65,16 @@ export function Footer() {
         ))}
       </div>
 
+      <div className="border-t border-white/10">
+        <div className="container-site py-6">
+          <ShareButtons
+            tone="dark"
+            size="sm"
+            label="Comparte esta página"
+            text="Bioislas Gourmet · El producto adecuado, en el momento necesario."
+          />
+        </div>
+      </div>
       <div className="bg-ink">
         <div className="container-site flex flex-col gap-4 py-6 text-sm text-mist md:flex-row md:items-center md:justify-between">
           <nav aria-label="Información legal">

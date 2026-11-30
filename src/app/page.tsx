@@ -9,13 +9,15 @@ import { ContactForm } from "@/components/site/ContactForm";
 import { EmailLink, PhoneLink } from "@/components/site/ContactBits";
 import { JsonLd, LeafDecor, Pillars, SectionHeading } from "@/components/site/Sections";
 import { withBase } from "@/lib/base";
+import { ShareButtons } from "@/components/site/ShareButtons";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Bioislas Gourmet · Producto de alta gama en Canarias",
   description:
     "Proveedor gourmet para hostelería en Canarias desde 2009: atún rojo Balfegó, ostras Amélie, ibérico BEHER, wagyu japonés y más. Para chefs y hoteles 5★.",
-  alternates: { canonical: "/" },
-};
+  path: "/",
+});
 
 const pillars = [
   {
@@ -64,6 +66,12 @@ export default function HomePage() {
                 Pedir información
               </Link>
             </div>
+            <ShareButtons
+              className="mt-8"
+              size="sm"
+              path="/"
+              text="Bioislas Gourmet: atún rojo Balfegó, ostras Amélie, ibérico BEHER, wagyu y más para la alta cocina de Canarias."
+            />
           </div>
           <div className="organic-photo order-1 md:order-2 md:py-10">
             {/* eslint-disable-next-line @next/next/no-img-element */}

@@ -2,13 +2,15 @@ import type { Metadata } from "next";
 import { Search, Snowflake, Truck, Users } from "lucide-react";
 import { CtaBand, PageIntro, SectionHeading } from "@/components/site/Sections";
 import { withBase } from "@/lib/base";
+import { ShareButtons } from "@/components/site/ShareButtons";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Sobre nosotros · Bioislas Gourmet, desde 2009",
   description:
     "Proveedor de la alta cocina en Canarias desde 2009. Cómo seleccionamos cada casa y cómo servimos: fresco, ultracongelado y cadena de frío de principio a fin.",
-  alternates: { canonical: "/sobre-nosotros/" },
-};
+  path: "/sobre-nosotros/",
+});
 
 export default function AboutPage() {
   return (
@@ -29,6 +31,7 @@ export default function AboutPage() {
           Desde 2009, en Bioislas Gourmet nos esforzamos en seleccionar productos de alta calidad para los
           profesionales de la cocina en Canarias.
         </p>
+        <ShareButtons className="mt-8" size="sm" path="/sobre-nosotros/" text="Bioislas Gourmet: desde 2009, el proveedor de la alta cocina en Canarias." />
       </PageIntro>
 
       {/* Nuestra historia */}

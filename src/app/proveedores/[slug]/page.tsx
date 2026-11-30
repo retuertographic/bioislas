@@ -10,6 +10,8 @@ import { ContactForm } from "@/components/site/ContactForm";
 import { cn } from "@/lib/utils";
 import { Breadcrumbs, JsonLd, LeafDecor, SectionHeading } from "@/components/site/Sections";
 import { withBase } from "@/lib/base";
+import { ShareButtons } from "@/components/site/ShareButtons";
+import { pageMeta } from "@/lib/seo";
 
 type Params = { slug: string };
 
@@ -23,12 +25,13 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const { slug } = await params;
   const p = getProvider(slug);
   if (!p) return {};
-  return {
+  return pageMeta({
     title: p.seoTitle,
     description: p.seoDescription,
-    alternates: { canonical: `/proveedores/${p.slug}/` },
-    openGraph: { title: p.seoTitle, description: p.seoDescription },
-  };
+    path: `/proveedores/${p.slug}/`,
+    image: `/img/og/${p.slug}.jpg`,
+    imageAlt: p.heroImage?.alt ?? p.name,
+  });
 }
 
 export default async function ProviderPage({ params }: { params: Promise<Params> }) {
@@ -88,6 +91,12 @@ export default async function ProviderPage({ params }: { params: Promise<Params>
                 Visitar la web de {p.name}
               </OutboundLink>
             </div>
+            <ShareButtons
+              className="mt-8"
+              size="sm"
+              path={`/proveedores/${p.slug}/`}
+              text={`${p.name}: ${p.tagline} En Canarias, con Bioislas Gourmet.`}
+            />
           </div>
           {p.heroImage ? (
             <div className="relative mb-6 md:mb-0">
@@ -221,6 +230,25 @@ export default async function ProviderPage({ params }: { params: Promise<Params>
         </div>
       </section>
       <JsonLd data={schema} />
+
+      {/* Compartir la casa */}
+      <section className="pb-20 md:pb-24" aria-labelledby="compartir-title">
+        <div className="container-site">
+          <div className="flex flex-col items-start gap-6 rounded-[2rem] bg-paper p-8 md:flex-row md:items-center md:justify-between md:p-10">
+            <div>
+              <h2 id="compartir-title" className="headline text-2xl">
+                Comparte {p.name} con tu equipo
+              </h2>
+              <p className="mt-2 text-[1.02rem]">Envía esta página a tu chef, a compras o a quien decide la carta.</p>
+            </div>
+            <ShareButtons
+              label="Enviar por"
+              path={`/proveedores/${p.slug}/`}
+              text={`${p.name}: ${p.tagline} En Canarias, con Bioislas Gourmet.`}
+            />
+          </div>
+        </div>
+      </section>
 
       {/* 6 · Formulario con el proveedor ya indicado */}
       <section id="formulario" className="bg-carbon py-20 text-white md:py-24" aria-labelledby="form-title">

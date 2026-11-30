@@ -3,12 +3,14 @@ import Link from "next/link";
 import { LegalPage, TableWrap } from "@/components/site/LegalPage";
 import { CookieSettingsButton } from "@/components/site/CookieConsent";
 import { site } from "@/lib/site";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Política de cookies · Bioislas Gourmet",
-  description: "Qué cookies usa bioislasgourmet.es, para qué y cómo puedes configurarlas o retirar tu consentimiento.",
-  alternates: { canonical: "/cookies/" },
-};
+  description:
+    "Qué cookies usa bioislasgourmet.es, para qué y cómo puedes configurarlas o retirar tu consentimiento.",
+  path: "/cookies/",
+});
 
 export default function CookiesPage() {
   return (

@@ -2,12 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { LegalPage, TableWrap } from "@/components/site/LegalPage";
 import { site } from "@/lib/site";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Privacidad y protección de datos · Bioislas Gourmet",
-  description: "Cómo trata Bioislas Gourmet tus datos personales y cómo ejercer tus derechos (RGPD y LOPDGDD).",
-  alternates: { canonical: "/privacidad/" },
-};
+  description:
+    "Cómo trata Bioislas Gourmet tus datos personales y cómo ejercer tus derechos (RGPD y LOPDGDD).",
+  path: "/privacidad/",
+});
 
 export default function PrivacidadPage() {
   const l = site.legal;

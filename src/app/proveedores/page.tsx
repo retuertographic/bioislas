@@ -2,13 +2,15 @@ import type { Metadata } from "next";
 import { familyLabel, providers, type ProviderFamily } from "@/lib/providers";
 import { ProviderGrid } from "@/components/site/Providers";
 import { CtaBand, PageIntro } from "@/components/site/Sections";
+import { ShareButtons } from "@/components/site/ShareButtons";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Nuestros proveedores · Bioislas Gourmet",
   description:
     "Marisco, atún rojo e ibérico para hostelería: Balfegó, Premium Shellfish, Marufina, Amélie, BEHER e Iberdeli. Seis casas de referencia para la alta cocina de Canarias.",
-  alternates: { canonical: "/proveedores/" },
-};
+  path: "/proveedores/",
+});
 
 const families: ProviderFamily[] = ["mar", "tierra"];
 
@@ -31,6 +33,7 @@ export default function ProvidersPage() {
           Seis casas de referencia, cada una la mejor en lo suyo. Del Mediterráneo a Japón, seleccionadas para la alta
           cocina de Canarias.
         </p>
+        <ShareButtons className="mt-8" size="sm" path="/proveedores/" text="Seis casas de referencia para la alta cocina de Canarias, con Bioislas Gourmet." />
       </PageIntro>
 
       {families.map((f) => {

@@ -5,13 +5,15 @@ import { organizationSchema } from "@/lib/schema";
 import { ContactForm } from "@/components/site/ContactForm";
 import { EmailLink, PhoneLink } from "@/components/site/ContactBits";
 import { JsonLd, PageIntro } from "@/components/site/Sections";
+import { ShareButtons } from "@/components/site/ShareButtons";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Contacto · Bioislas Gourmet",
   description:
     "Contacta con Bioislas Gourmet: comercial para nuevos clientes y condiciones, logística para pedidos y entregas. Proveedor de la alta cocina en Canarias.",
-  alternates: { canonical: "/contacto/" },
-};
+  path: "/contacto/",
+});
 
 export default function ContactPage() {
   const { comercial, logistica } = site.contacts;
@@ -31,6 +33,7 @@ export default function ContactPage() {
         title={<em>Hablemos</em>}
       >
         <p>Cuéntanos qué necesita tu cocina y te respondemos lo antes posible.</p>
+        <ShareButtons className="mt-8" size="sm" path="/contacto/" text="Contacta con Bioislas Gourmet, proveedor de la alta cocina en Canarias." />
       </PageIntro>
 
       {/* Dos vías */}

@@ -2,12 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { LegalPage } from "@/components/site/LegalPage";
 import { site } from "@/lib/site";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Aviso legal · Bioislas Gourmet",
-  description: "Aviso legal de bioislasgourmet.es: titular, condiciones de uso y propiedad intelectual.",
-  alternates: { canonical: "/aviso-legal/" },
-};
+  description:
+    "Aviso legal de bioislasgourmet.es: titular, condiciones de uso y propiedad intelectual.",
+  path: "/aviso-legal/",
+});
 
 export default function AvisoLegalPage() {
   const l = site.legal;
