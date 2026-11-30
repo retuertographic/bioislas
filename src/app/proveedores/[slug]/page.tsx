@@ -6,6 +6,7 @@ import { familyLabel, getProvider, providers } from "@/lib/providers";
 import { ProductTile, ProviderGrid, ProviderLogo } from "@/components/site/Providers";
 import { OutboundLink } from "@/components/site/OutboundLink";
 import { ContactForm } from "@/components/site/ContactForm";
+import { cn } from "@/lib/utils";
 import { Breadcrumbs, LeafDecor, SectionHeading } from "@/components/site/Sections";
 
 type Params = { slug: string };
@@ -61,22 +62,47 @@ export default async function ProviderPage({ params }: { params: Promise<Params>
               </OutboundLink>
             </div>
           </div>
-          <div className="flex justify-center">
-            <div
-              aria-hidden="true"
-              className="flex aspect-square w-full max-w-[22rem] items-center justify-center rounded-full bg-white p-10 shadow-[0_30px_60px_-30px_rgba(43,45,41,0.35)] ring-2 ring-brand-soft ring-offset-8 ring-offset-paper"
-            >
-              <div className="flex flex-col items-center gap-3">
-                <ProviderLogo
-                  provider={p}
-                  className="max-h-60 max-w-full text-center text-[2.6rem] sm:text-[3rem]"
+          {p.heroImage ? (
+            <div className="relative mb-6 md:mb-0">
+              <div className="overflow-hidden rounded-[2.5rem] rounded-tl-[7rem] bg-white shadow-[0_30px_60px_-30px_rgba(43,45,41,0.45)] ring-2 ring-brand-soft ring-offset-8 ring-offset-paper">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={p.heroImage.src}
+                  alt={p.heroImage.alt}
+                  width={p.heroImage.width}
+                  height={p.heroImage.height}
+                  fetchPriority="high"
+                  className={cn(
+                    "aspect-[4/3] w-full md:aspect-[5/4]",
+                    p.heroImage.fit === "contain" ? "object-contain p-8" : "object-cover",
+                  )}
                 />
-                {p.logo && !p.logoShowsName && (
-                  <span className="font-serif text-3xl font-semibold tracking-[0.04em] text-ink">{p.name}</span>
-                )}
+              </div>
+              <div
+                aria-hidden="true"
+                className="absolute -bottom-8 -left-3 flex h-24 max-w-[13rem] items-center justify-center rounded-2xl bg-white px-5 py-3 shadow-[0_16px_30px_-14px_rgba(43,45,41,0.5)] ring-2 ring-brand-soft sm:h-28 sm:max-w-[15rem] md:-left-8"
+              >
+                <ProviderLogo provider={p} className="h-full max-h-full w-auto max-w-full text-center text-xl" />
               </div>
             </div>
-          </div>
+          ) : (
+            <div className="flex justify-center">
+              <div
+                aria-hidden="true"
+                className="flex aspect-square w-full max-w-[22rem] items-center justify-center rounded-full bg-white p-10 shadow-[0_30px_60px_-30px_rgba(43,45,41,0.35)] ring-2 ring-brand-soft ring-offset-8 ring-offset-paper"
+              >
+                <div className="flex flex-col items-center gap-3">
+                  <ProviderLogo
+                    provider={p}
+                    className="max-h-60 max-w-full text-center text-[2.6rem] sm:text-[3rem]"
+                  />
+                  {p.logo && !p.logoShowsName && (
+                    <span className="font-serif text-3xl font-semibold tracking-[0.04em] text-ink">{p.name}</span>
+                  )}
+                </div>
+              </div>
+            </div>
+          )}
         </div>
       </section>
 
@@ -115,7 +141,7 @@ export default async function ProviderPage({ params }: { params: Promise<Params>
           <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {p.products.map((prod) => (
               <li key={prod.name}>
-                <ProductTile name={prod.name} icon={prod.icon} />
+                <ProductTile name={prod.name} icon={prod.icon} image={prod.image} />
               </li>
             ))}
           </ul>

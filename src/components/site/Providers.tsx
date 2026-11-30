@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, Beef, Fish, Ham, Leaf, Shell } from "lucide-react";
-import { familyLabel, type ProductIcon, type Provider } from "@/lib/providers";
+import { familyLabel, type Photo, type ProductIcon, type Provider } from "@/lib/providers";
 import { cn } from "@/lib/utils";
 
 /**
@@ -97,15 +97,32 @@ export function ProviderGrid({
 
 const icons: Record<ProductIcon, typeof Fish> = { fish: Fish, shell: Shell, ham: Ham, beef: Beef, leaf: Leaf };
 
-/** Producto destacado: imagen + nombre (sin ficha). Hasta recibir fotos, ilustración. */
-export function ProductTile({ name, icon, image }: { name: string; icon: ProductIcon; image?: string }) {
+/** Producto destacado: imagen + nombre (sin ficha). Sin foto, ilustración. */
+export function ProductTile({ name, icon, image }: { name: string; icon: ProductIcon; image?: Photo }) {
   const Icon = icons[icon];
+  const contain = image?.fit === "contain";
   return (
-    <figure className="overflow-hidden rounded-3xl bg-paper">
-      <div className="relative flex aspect-[4/3] items-center justify-center bg-gradient-to-br from-mist to-paper">
+    <figure className="group overflow-hidden rounded-3xl bg-paper">
+      <div
+        className={cn(
+          "relative flex aspect-[4/3] items-center justify-center overflow-hidden",
+          image ? (contain ? "bg-white" : "bg-mist") : "bg-gradient-to-br from-mist to-paper",
+        )}
+      >
         {image ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={image} alt="" className="absolute inset-0 size-full object-cover" loading="lazy" />
+          <img
+            src={image.src}
+            alt={image.alt}
+            width={image.width}
+            height={image.height}
+            loading="lazy"
+            decoding="async"
+            className={cn(
+              "absolute inset-0 size-full transition-transform duration-500 group-hover:scale-[1.03]",
+              contain ? "object-contain p-6" : "object-cover",
+            )}
+          />
         ) : (
           <span className="flex size-24 items-center justify-center rounded-full bg-white text-leaf shadow-sm">
             <Icon aria-hidden="true" className="size-10" strokeWidth={1.4} />
