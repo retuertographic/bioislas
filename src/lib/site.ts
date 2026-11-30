@@ -49,7 +49,7 @@ export const site = {
    * Número de WhatsApp en formato internacional (p. ej. "34600000000"). Recibe los
    * formularios. Vacío = pendiente: WhatsApp deja elegir el contacto al enviar.
    */
-  whatsapp: "34659940684",
+  whatsapp: "34635285529",
 
   /**
    * Webhook opcional del CRM (Chat CRM, Make, etc.). Si se rellena, cada envío del
@@ -61,8 +61,8 @@ export const site = {
     comercial: {
       label: "Comercial",
       description: "Nuevos clientes, información y condiciones.",
-      phoneDisplay: "[Teléfono comercial]",
-      tel: "",
+      phoneDisplay: "+34 635 28 55 29",
+      tel: "+34635285529",
       email: "[comercial@bioislasgourmet.es]",
     },
     logistica: {
