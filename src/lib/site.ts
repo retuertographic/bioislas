@@ -49,7 +49,7 @@ export const site = {
    * Número de WhatsApp en formato internacional (p. ej. "34600000000"). Recibe los
    * formularios. Vacío = pendiente: WhatsApp deja elegir el contacto al enviar.
    */
-  whatsapp: "",
+  whatsapp: "34659940684",
 
   /**
    * Webhook opcional del CRM (Chat CRM, Make, etc.). Si se rellena, cada envío del
