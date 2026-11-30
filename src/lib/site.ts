@@ -19,7 +19,15 @@ export type ContactChannel = {
 export const site = {
   name: "Bioislas Gourmet",
   shortName: "Bioislas",
-  url: "https://bioislasgourmet.es",
+  /**
+   * Dirección pública de la web, sin "/" final. La fija la publicación:
+   * hoy https://retuertographic.github.io/bioislas y, tras la migración,
+   * https://bioislasgourmet.es (ver docs/MIGRACION-DOMINIO.md).
+   * Se usa en canónicas, sitemap, datos estructurados y tarjetas para compartir.
+   */
+  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://bioislasgourmet.es").replace(/\/$/, ""),
+  /** Dominio oficial (textos legales). No cambia con la publicación. */
+  domain: "bioislasgourmet.es",
   tagline: "El producto adecuado, en el momento necesario.",
   description:
     "Desde 2009 seleccionamos producto de alta gama de seis casas de referencia y lo servimos a hoteles de cinco estrellas y restaurantes de alto nivel en Canarias.",

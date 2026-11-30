@@ -26,7 +26,7 @@ export default function AvisoLegalPage() {
         <li>Domicilio: {l.address}</li>
         <li>Inscripción registral: {l.registry}</li>
         <li>Correo electrónico: {l.email}</li>
-        <li>Sitio web: {site.url.replace("https://", "")}</li>
+        <li>Sitio web: {site.domain}</li>
       </ul>
 
       <h2>2. Objeto</h2>

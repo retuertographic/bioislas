@@ -16,16 +16,19 @@ type PageMetaInput = {
  * WhatsApp, Facebook, LinkedIn, Telegram… y Twitter Card para X).
  */
 export function pageMeta({ title, description, path, image = "/img/og/bioislas.jpg", imageAlt }: PageMetaInput): Metadata {
-  const images = [{ url: image, width: 1200, height: 630, alt: imageAlt ?? title }];
+  // URLs absolutas con la dirección pública completa (incluida la subcarpeta de
+  // GitHub Pages): las redes sociales necesitan la ruta exacta de la imagen.
+  const url = `${site.url}${path}`;
+  const images = [{ url: `${site.url}${image}`, width: 1200, height: 630, type: "image/jpeg", alt: imageAlt ?? title }];
   return {
     title,
     description,
-    alternates: { canonical: path },
+    alternates: { canonical: url },
     openGraph: {
       type: "website",
       locale: "es_ES",
       siteName: site.name,
-      url: path,
+      url,
       title,
       description,
       images,

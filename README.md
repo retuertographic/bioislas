@@ -24,6 +24,19 @@ npm run check   # lint + tipos + build
 npm run build   # genera la web estática en /out (se sube tal cual al hosting)
 ```
 
+## Publicación
+
+- Hoy: https://retuertographic.github.io/bioislas/ (GitHub Pages, se publica sola en cada cambio).
+- Migración a bioislasgourmet.es: **pendiente**, sin cambios de código. Ver [docs/MIGRACION-DOMINIO.md](docs/MIGRACION-DOMINIO.md).
+- `npm run test:share [URL]` comprueba las vistas previas al compartir (imagen, título, URL). Se ejecuta también tras cada publicación.
+
+## Elementos comunes (se editan una sola vez)
+
+- `src/app/layout.tsx`: cabecera con menú, pie, botones flotantes, banner de cookies y medición, comunes a todas las páginas.
+- `src/lib/site.ts`: menús (`mainNav`, `legalNav`), teléfonos, WhatsApp, correos, dirección y dirección pública de la web.
+- `src/components/site/`: componentes reutilizables (formulario, botones de compartir, cabeceras de página, plantilla legal, rejilla de proveedores…).
+- `src/app/proveedores/[slug]/page.tsx`: una plantilla para las seis páginas de proveedor, alimentada por `src/lib/providers.ts`.
+
 ## Dónde se editan los contenidos
 
 - `src/lib/site.ts`: datos de empresa, teléfonos, correos, dirección, horario, número de WhatsApp (recibe los formularios) y webhook opcional del CRM. **Lo que va entre corchetes `[...]` está pendiente de confirmar.**

@@ -23,7 +23,7 @@ const cormorant = Cormorant_Garamond({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(site.url),
+  metadataBase: new URL(`${site.url}/`),
   ...(isPreview ? { robots: { index: false, follow: true } } : {}),
   ...(site.gscVerification ? { verification: { google: site.gscVerification } } : {}),
   title: {
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
     type: "website",
     locale: "es_ES",
     siteName: site.name,
-    images: [{ url: "/img/og/bioislas.jpg", width: 1200, height: 630, alt: "Bioislas Gourmet, producto de alta gama en Canarias" }],
+    images: [{ url: `${site.url}/img/og/bioislas.jpg`, width: 1200, height: 630, alt: "Bioislas Gourmet, producto de alta gama en Canarias" }],
   },
   icons: { icon: withBase("/icon.svg") },
 };

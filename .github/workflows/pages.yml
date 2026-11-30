@@ -31,6 +31,7 @@ jobs:
       - run: npm run build
         env:
           NEXT_PUBLIC_BASE_PATH: ${{ vars.CUSTOM_DOMAIN == '' && '/bioislas' || '' }}
+          NEXT_PUBLIC_SITE_URL: ${{ vars.CUSTOM_DOMAIN != '' && format('https://{0}', vars.CUSTOM_DOMAIN) || 'https://retuertographic.github.io/bioislas' }}
       - run: touch out/.nojekyll
       - if: ${{ vars.CUSTOM_DOMAIN != '' }}
         run: echo "${{ vars.CUSTOM_DOMAIN }}" > out/CNAME
@@ -48,3 +49,17 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  # Tras publicar: comprueba las vistas previas al compartir (imagen, título, URL)
+  verify:
+    needs: deploy
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Esperar a que la CDN de GitHub Pages sirva la nueva versión
+        run: sleep 45
+      - name: Comprobar vistas previas al compartir
+        run: node scripts/check-share-previews.mjs "${{ vars.CUSTOM_DOMAIN != '' && format('https://{0}', vars.CUSTOM_DOMAIN) || 'https://retuertographic.github.io/bioislas' }}"
