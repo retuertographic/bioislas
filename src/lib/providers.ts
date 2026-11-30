@@ -10,7 +10,7 @@
  * (y `logoShowsName`). Sin logo se muestra el nombre tipográfico.
  * Balfegó: logo enviado por el cliente. Resto: extraídos de los catálogos
  * oficiales de cada casa (docs/design-references/proveedores).
- * Fotos de producto: extraídas de esos mismos catálogos (Balfegó, pendiente).
+ * Fotos de producto: extraídas de los catálogos oficiales de cada casa.
  */
 
 export type ProviderFamily = "mar" | "tierra";
@@ -65,10 +65,11 @@ export const providers: Provider[] = [
     about:
       "Casa mediterránea especializada en atún rojo, con control de cada pieza desde el mar hasta tu cocina.",
     reasons: ["Origen Mediterráneo", "Trazabilidad de cada pieza", "Un producto que se reconoce en el plato"],
+    heroImage: { src: "/img/proveedores/fotos/balfego-hero.webp", alt: "Lomo de atún rojo Balfegó sobre unas brasas", width: 771, height: 620 },
     products: [
-      { name: "Lomo de atún rojo", icon: "fish" },
-      { name: "Ventresca", icon: "fish" },
-      { name: "Tartar de atún rojo", icon: "fish" },
+      { name: "Lomo: akami y chutoro", icon: "fish", image: { src: "/img/proveedores/fotos/balfego-lomo.webp", alt: "Lomo de atún rojo entero", width: 603, height: 305, fit: "contain" } },
+      { name: "Ventresca", icon: "fish", image: { src: "/img/proveedores/fotos/balfego-ventresca.webp", alt: "Pieza de ventresca de atún rojo", width: 404, height: 355, fit: "contain" } },
+      { name: "Carne de la espina, para tartares", icon: "fish", image: { src: "/img/proveedores/fotos/balfego-espina.webp", alt: "Carne de la espina de atún rojo troceada", width: 545, height: 362, fit: "contain" } },
     ],
     formLead: "¿Te interesa el atún rojo Balfegó? Te enviamos información y condiciones.",
     url: "https://balfego.com/",
