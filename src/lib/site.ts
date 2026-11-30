@@ -45,14 +45,17 @@ export const site = {
 
   hours: "[Horario de atención]",
 
-  /** Número de WhatsApp en formato internacional sin "+" (p. ej. "34600000000"). Vacío = pendiente. */
+  /**
+   * Número de WhatsApp en formato internacional (p. ej. "34600000000"). Recibe los
+   * formularios. Vacío = pendiente: WhatsApp deja elegir el contacto al enviar.
+   */
   whatsapp: "",
 
   /**
-   * Endpoint opcional para los formularios (Formspree, Getform, Make, etc.).
-   * Si queda vacío, el formulario abre el gestor de correo con el mensaje ya redactado.
+   * Webhook opcional del CRM (Chat CRM, Make, etc.). Si se rellena, cada envío del
+   * formulario se copia ahí en JSON, además de abrirse en WhatsApp.
    */
-  formEndpoint: "",
+  crmWebhook: "",
 
   contacts: {
     comercial: {

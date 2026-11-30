@@ -2,9 +2,11 @@
 
 import Link from "next/link";
 import { useId, useRef, useState, type FormEvent } from "react";
-import { CheckCircle2, Send } from "lucide-react";
+import { CheckCircle2 } from "lucide-react";
 import { providers } from "@/lib/providers";
-import { isPending, site } from "@/lib/site";
+import { site } from "@/lib/site";
+import { whatsappUrl } from "@/lib/whatsapp";
+import { WhatsAppIcon } from "./FloatingActions";
 import { cn } from "@/lib/utils";
 
 type Errors = Partial<Record<"nombre" | "establecimiento" | "telefono" | "correo" | "mensaje" | "privacidad", string>>;
@@ -24,7 +26,8 @@ export function ContactForm({ provider, compact = false, submitLabel = "Enviar",
   const uid = useId();
   const formRef = useRef<HTMLFormElement>(null);
   const [errors, setErrors] = useState<Errors>({});
-  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
+  const [status, setStatus] = useState<"idle" | "sent">("idle");
+  const [waUrl, setWaUrl] = useState("");
 
   const id = (name: string) => `${uid}-${name}`;
 
@@ -43,7 +46,7 @@ export function ContactForm({ provider, compact = false, submitLabel = "Enviar",
     return e;
   }
 
-  async function onSubmit(ev: FormEvent<HTMLFormElement>) {
+  function onSubmit(ev: FormEvent<HTMLFormElement>) {
     ev.preventDefault();
     const form = ev.currentTarget;
     const data = new FormData(form);
@@ -56,51 +59,55 @@ export function ContactForm({ provider, compact = false, submitLabel = "Enviar",
       return;
     }
 
+    const val = (k: string) => String(data.get(k) ?? "").trim();
     const payload = {
-      nombre: data.get("nombre"),
-      establecimiento: data.get("establecimiento") ?? "",
-      telefono: data.get("telefono"),
-      correo: data.get("correo"),
-      proveedor: data.get("proveedor") || "General",
-      mensaje: data.get("mensaje"),
-      origen: typeof window !== "undefined" ? window.location.pathname : "",
+      proveedor: val("proveedor") || "General / varios",
+      nombre: val("nombre"),
+      establecimiento: val("establecimiento"),
+      telefono: val("telefono"),
+      correo: val("correo"),
+      mensaje: val("mensaje"),
+      origen: window.location.href,
     };
 
-    window.dataLayer = window.dataLayer || [];
-    window.dataLayer.push({ event: "form_submit", proveedor: payload.proveedor });
+    // Mensaje de WhatsApp con todo lo que se ha rellenado en el formulario
+    const lines = [
+      "*Solicitud de información · Bioislas Gourmet*",
+      "",
+      `*Proveedor de interés:* ${payload.proveedor}`,
+      `*Nombre:* ${payload.nombre}`,
+      payload.establecimiento ? `*Establecimiento:* ${payload.establecimiento}` : null,
+      payload.telefono ? `*Teléfono:* ${payload.telefono}` : null,
+      `*Correo:* ${payload.correo}`,
+      "",
+      "*Mensaje:*",
+      payload.mensaje,
+      "",
+      `_Enviado desde: ${payload.origen}_`,
+    ].filter((l): l is string => l !== null);
+    const url = whatsappUrl(lines.join("\n"));
 
-    if (site.formEndpoint) {
-      try {
-        setStatus("sending");
-        const res = await fetch(site.formEndpoint, {
-          method: "POST",
-          headers: { "Content-Type": "application/json", Accept: "application/json" },
-          body: JSON.stringify(payload),
-        });
-        if (!res.ok) throw new Error(String(res.status));
-        setStatus("sent");
-        form.reset();
-      } catch {
-        setStatus("error");
-      }
-      return;
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ event: "form_submit_whatsapp", proveedor: payload.proveedor });
+
+    // Copia opcional al CRM (p. ej. Chat CRM / Make) si se configura un webhook.
+    if (site.crmWebhook) {
+      fetch(site.crmWebhook, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...payload, canal: "whatsapp" }),
+        keepalive: true,
+      }).catch(() => {});
     }
 
-    // Sin endpoint configurado: abre el correo con el mensaje redactado.
-    const to = isPending(site.contacts.comercial.email) ? "" : site.contacts.comercial.email;
-    const subject = `Solicitud de información · ${payload.proveedor}`;
-    const body = [
-      `Nombre: ${payload.nombre}`,
-      `Establecimiento: ${payload.establecimiento}`,
-      `Teléfono: ${payload.telefono}`,
-      `Correo: ${payload.correo}`,
-      `Proveedor: ${payload.proveedor}`,
-      "",
-      String(payload.mensaje),
-    ].join("\n");
-    window.location.href = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    const win = window.open(url, "_blank");
+    if (win) win.opener = null;
+    else window.location.href = url;
+    setWaUrl(url);
     setStatus("sent");
+    form.reset();
   }
+
 
   const err = (name: keyof Errors) =>
     errors[name] ? (
@@ -118,7 +125,16 @@ export function ContactForm({ provider, compact = false, submitLabel = "Enviar",
     return (
       <div role="status" className={cn("rounded-3xl bg-paper p-8 text-center", className)}>
         <CheckCircle2 aria-hidden="true" className="mx-auto size-12 text-leaf" />
-        <p className="mt-4 text-xl font-bold text-ink">Mensaje recibido. Te contestamos en breve.</p>
+        <p className="mt-4 text-xl font-bold text-ink">Tu mensaje está listo en WhatsApp.</p>
+        <p className="mt-2 text-carbon">Pulsa «Enviar» en WhatsApp y te contestamos en breve.</p>
+        {waUrl && (
+          <p className="mt-4">
+            <a href={waUrl} target="_blank" rel="noopener" className="btn btn-primary">
+              <WhatsAppIcon />
+              Abrir WhatsApp<span className="sr-only"> (se abre en una pestaña nueva)</span>
+            </a>
+          </p>
+        )}
         <button type="button" className="link-arrow mt-4 cursor-pointer" onClick={() => setStatus("idle")}>
           Enviar otro mensaje
         </button>
@@ -220,25 +236,22 @@ export function ContactForm({ provider, compact = false, submitLabel = "Enviar",
         </div>
         {err("privacidad")}
         <p className="mt-3 text-xs leading-relaxed text-muted">
-          Responsable: {site.name}. Finalidad: responder a tu solicitud. Legitimación: tu consentimiento.
-          Destinatarios: no se ceden datos salvo obligación legal. Derechos: acceso, rectificación, supresión y
-          demás, como se explica en la política de privacidad.
+          Al enviar se abrirá WhatsApp con tu mensaje ya escrito. Responsable: {site.name}. Finalidad: responder a
+          tu solicitud. Legitimación: tu consentimiento. Destinatarios: WhatsApp (Meta), como canal de envío; no se
+          ceden datos salvo obligación legal. Derechos: acceso, rectificación, supresión y demás, como se explica en
+          la política de privacidad.
         </p>
       </div>
 
       <div aria-live="polite" className="sr-only">
         {Object.keys(errors).length > 0 ? `Hay ${Object.keys(errors).length} campos por revisar.` : ""}
       </div>
-      {status === "error" && (
-        <p role="alert" className="field-error">
-          No hemos podido enviar el mensaje. Inténtalo de nuevo o escríbenos por correo.
-        </p>
-      )}
 
       <div>
-        <button type="submit" className="btn btn-primary" disabled={status === "sending"}>
-          <Send aria-hidden="true" className="size-4" />
-          {status === "sending" ? "Enviando…" : submitLabel}
+        <button type="submit" className="btn btn-primary">
+          <WhatsAppIcon />
+          {submitLabel}
+          <span className="sr-only"> por WhatsApp</span>
         </button>
       </div>
     </form>

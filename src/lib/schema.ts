@@ -12,7 +12,7 @@ export function organizationSchema() {
     name: site.name,
     url: `${site.url}/`,
     logo: `${site.url}/icon.svg`,
-    image: `${site.url}/img/plato-pescado.webp`,
+    image: `${site.url}/img/inicio-cabecera.webp`,
     description: site.description,
     slogan: site.tagline,
     foundingDate: String(site.foundingYear),

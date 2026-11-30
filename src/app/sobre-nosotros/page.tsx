@@ -48,10 +48,10 @@ export default function AboutPage() {
             <span aria-hidden="true" className="absolute -inset-3 -z-10 rounded-[2.5rem] border-2 border-brand-soft" />
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src={withBase("/img/bowl-saludable.webp")}
-              alt="Bol de quinoa con tomate cherry, aguacate, pepino y brotes"
-              width={384}
-              height={720}
+              src={withBase("/img/nosotros-cocina.webp")}
+              alt="Cocinero abriendo un carpaccio de marisco en una cocina profesional"
+              width={747}
+              height={1086}
               loading="lazy"
               className="aspect-[4/5] w-full rounded-[2rem] object-cover"
             />

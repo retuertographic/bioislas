@@ -26,10 +26,10 @@ npm run build   # genera la web estática en /out (se sube tal cual al hosting)
 
 ## Dónde se editan los contenidos
 
-- `src/lib/site.ts`: datos de empresa, teléfonos, correos, dirección, horario, WhatsApp y endpoint de formularios. **Lo que va entre corchetes `[...]` está pendiente de confirmar.**
+- `src/lib/site.ts`: datos de empresa, teléfonos, correos, dirección, horario, número de WhatsApp (recibe los formularios) y webhook opcional del CRM. **Lo que va entre corchetes `[...]` está pendiente de confirmar.**
 - `src/lib/providers.ts`: las seis casas (textos, motivos, productos, URL oficial y logo).
 - Logos de proveedores: guardarlos en `public/img/proveedores/` y rellenar `logo` en `providers.ts`.
-- Fotos: `public/img/` (de momento, recortes de los diseños aprobados).
+- Fotos: `public/img/`. Todas extraídas de los catálogos oficiales de los proveedores.
 
 ## Cumplimiento
 
@@ -38,7 +38,7 @@ npm run build   # genera la web estática en /out (se sube tal cual al hosting)
 - **Contraste**: el verde de marca `#71D817` se usa como fondo (texto `#1C2A12`, 8,3:1). Los textos en verde usan `#3B7D0C`, que cumple 5,09:1 sobre blanco.
 - **Cookies**: CookieConsent v3, un script de terceros servido desde jsDelivr. Aceptar y rechazar tienen el mismo peso (Guía AEPD), nada se carga sin consentimiento y el pie tiene un botón «Configurar cookies».
 - **SEO**: títulos y descripciones por página, URL en español con `/` final, canonical, `sitemap.xml`, `robots.txt` y datos estructurados `Organization` + `LocalBusiness` (Inicio y Contacto) y `BreadcrumbList` (proveedores).
-- **Conversión**: formulario en cada proveedor con la casa ya marcada, botón «Pedir información» fijo en la cabecera, botones flotantes de llamada y WhatsApp, y los clics a la web de cada proveedor se registran como evento (`dataLayer`).
+- **Conversión**: los formularios abren WhatsApp con todos los datos ya escritos (y opcionalmente copian el envío a un CRM); formulario en cada proveedor con la casa ya marcada, botón «Pedir información» fijo en la cabecera, botones flotantes de llamada y WhatsApp, y los clics a la web de cada proveedor se registran como evento (`dataLayer`).
 
 ## Pendiente del cliente
 

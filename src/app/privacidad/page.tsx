@@ -41,7 +41,7 @@ export default function PrivacidadPage() {
         </thead>
         <tbody>
           <tr>
-            <td>Formularios de contacto y de cada proveedor</td>
+            <td>Formularios de contacto y de cada proveedor (enviados por WhatsApp)</td>
             <td>Nombre, establecimiento, teléfono, correo, proveedor de interés y mensaje</td>
             <td>Responder a tu solicitud y enviarte la información y condiciones que pides</td>
             <td>Consentimiento (art. 6.1.a RGPD) y medidas precontractuales (art. 6.1.b)</td>
@@ -76,6 +76,11 @@ export default function PrivacidadPage() {
         servicios (alojamiento web, correo electrónico, gestión de formularios), con los que tenemos firmados los
         contratos de encargo de tratamiento exigidos por el RGPD. Si alguno de ellos está fuera del Espacio Económico
         Europeo, lo hará con las garantías adecuadas (cláusulas contractuales tipo o decisión de adecuación).
+      </p>
+      <p>
+        Al enviar un formulario se abre WhatsApp con tu mensaje ya escrito. Si lo envías, el mensaje viaja a través
+        de WhatsApp, servicio de WhatsApp Ireland Ltd. (grupo Meta), sujeto a su propia política de privacidad. Si
+        prefieres no usar WhatsApp, puedes escribirnos por correo electrónico.
       </p>
 
       <h2>5. Tus derechos</h2>

@@ -68,10 +68,10 @@ export default function HomePage() {
           <div className="organic-photo order-1 md:order-2 md:py-10">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src={withBase("/img/plato-pescado.webp")}
-              alt="Lomo de pescado a la brasa sobre espárragos verdes y crema, con brotes y flor comestible"
-              width={449}
-              height={520}
+              src={withBase("/img/inicio-cabecera.webp")}
+              alt="Tartar de marisco sobre aguacate y hoja verde, con flores y perlas de aceite"
+              width={870}
+              height={866}
               fetchPriority="high"
               className="h-[340px] w-full object-cover sm:h-[420px] md:h-[600px]"
             />
@@ -141,10 +141,10 @@ export default function HomePage() {
             <span aria-hidden="true" className="absolute -inset-3 -z-10 rounded-[2.5rem] border-2 border-brand-soft" />
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src={withBase("/img/plato-salmon.webp")}
-              alt="Salmón marcado sobre quinoa con espárragos y salsas de acabado"
-              width={444}
-              height={560}
+              src={withBase("/img/inicio-clientes.webp")}
+              alt="Lámina de pescado blanco emplatada con encurtidos y salsas, en un plato de alta cocina"
+              width={869}
+              height={868}
               loading="lazy"
               className="aspect-[4/5] w-full rounded-[2rem] object-cover md:aspect-[5/6]"
             />

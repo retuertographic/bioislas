@@ -34,7 +34,7 @@ export const metadata: Metadata = {
     type: "website",
     locale: "es_ES",
     siteName: site.name,
-    images: [{ url: withBase("/img/plato-pescado.webp"), width: 449, height: 520, alt: "Plato de alta cocina" }],
+    images: [{ url: withBase("/img/inicio-cabecera.webp"), width: 870, height: 866, alt: "Plato de alta cocina con marisco" }],
   },
   icons: { icon: withBase("/icon.svg") },
 };
