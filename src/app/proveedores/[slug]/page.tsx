@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Check } from "lucide-react";
-import { familyLabel, getProvider, providers } from "@/lib/providers";
+import { Check, ChevronDown, Snowflake } from "lucide-react";
+import { commonFaqs, familyLabel, getProvider, providers } from "@/lib/providers";
+import { site } from "@/lib/site";
 import { ProductTile, ProviderGrid, ProviderLogo } from "@/components/site/Providers";
 import { OutboundLink } from "@/components/site/OutboundLink";
 import { ContactForm } from "@/components/site/ContactForm";
 import { cn } from "@/lib/utils";
-import { Breadcrumbs, LeafDecor, SectionHeading } from "@/components/site/Sections";
+import { Breadcrumbs, JsonLd, LeafDecor, SectionHeading } from "@/components/site/Sections";
 import { withBase } from "@/lib/base";
 
 type Params = { slug: string };
@@ -35,6 +36,30 @@ export default async function ProviderPage({ params }: { params: Promise<Params>
   const p = getProvider(slug);
   if (!p) notFound();
   const others = providers.filter((o) => o.slug !== p.slug);
+  const faqs = [...p.faqs, ...commonFaqs(p)];
+  const pageUrl = `${site.url}/proveedores/${p.slug}/`;
+  const schema = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "FAQPage",
+        "@id": `${pageUrl}#faq`,
+        mainEntity: faqs.map((f) => ({
+          "@type": "Question",
+          name: f.q,
+          acceptedAnswer: { "@type": "Answer", text: f.a },
+        })),
+      },
+      { "@type": "Brand", "@id": `${pageUrl}#marca`, name: p.name, url: p.url },
+      ...p.products.map((prod) => ({
+        "@type": "Product",
+        name: `${prod.name} · ${p.name}`,
+        brand: { "@id": `${pageUrl}#marca` },
+        ...(prod.image ? { image: `${site.url}${prod.image.src}` } : {}),
+        description: `${prod.name} de ${p.name}, distribuido en Canarias por ${site.name}.`,
+      })),
+    ],
+  };
 
   return (
     <>
@@ -54,6 +79,7 @@ export default async function ProviderPage({ params }: { params: Promise<Params>
             <h1 id="prov-title" className="headline mt-4 text-[2.1rem] sm:text-5xl">
               {p.name}. <em>{p.headline}</em>
             </h1>
+            <p className="mt-4 text-lg font-semibold text-carbon">{p.localTitle}</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <a href="#formulario" className="btn btn-primary">
                 Pedir información de {p.name}
@@ -148,6 +174,53 @@ export default async function ProviderPage({ params }: { params: Promise<Params>
           </ul>
         </div>
       </section>
+
+      {/* Guía de cortes / productos (datos del catálogo) */}
+      <section className="bg-paper py-20 md:py-24" aria-labelledby="guia-title">
+        <div className="container-site">
+          <SectionHeading eyebrow="Guía" id="guia-title" title={p.guide.title} />
+          <dl className="mt-10 grid gap-x-10 gap-y-8 md:grid-cols-2">
+            {p.guide.items.map((g) => (
+              <div key={g.name} className="border-t border-brand-soft pt-5">
+                <dt className="font-bold text-ink">{g.name}</dt>
+                <dd className="mt-2 text-[0.98rem]">{g.text}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+
+      {/* Cómo lo servimos en Canarias + preguntas frecuentes */}
+      <section className="py-20 md:py-24" aria-labelledby="faq-title">
+        <div className="container-site grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+          <div>
+            <SectionHeading eyebrow="Servicio" id="servicio-title" title="Cómo lo servimos en Canarias" />
+            <div className="mt-6 flex gap-4">
+              <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-mist text-leaf">
+                <Snowflake aria-hidden="true" className="size-6" />
+              </span>
+              <p className="text-[1.02rem]">{p.service}</p>
+            </div>
+          </div>
+          <div>
+            <h2 id="faq-title" className="headline text-2xl sm:text-3xl">
+              Preguntas frecuentes
+            </h2>
+            <div className="mt-6 divide-y divide-mist border-y border-mist">
+              {faqs.map((f) => (
+                <details key={f.q} className="group">
+                  <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 py-4 font-semibold text-ink [&::-webkit-details-marker]:hidden">
+                    {f.q}
+                    <ChevronDown aria-hidden="true" className="size-5 shrink-0 text-leaf transition-transform group-open:rotate-180" />
+                  </summary>
+                  <p className="pb-5 text-[0.98rem]">{f.a}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+      <JsonLd data={schema} />
 
       {/* 6 · Formulario con el proveedor ya indicado */}
       <section id="formulario" className="bg-carbon py-20 text-white md:py-24" aria-labelledby="form-title">

@@ -25,10 +25,15 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      # Sin dominio propio: vista previa en /bioislas (noindex).
+      # Con la variable de repositorio CUSTOM_DOMAIN (p. ej. bioislasgourmet.es):
+      # se publica en la raíz del dominio y se indexa.
       - run: npm run build
         env:
-          NEXT_PUBLIC_BASE_PATH: /bioislas
+          NEXT_PUBLIC_BASE_PATH: ${{ vars.CUSTOM_DOMAIN == '' && '/bioislas' || '' }}
       - run: touch out/.nojekyll
+      - if: ${{ vars.CUSTOM_DOMAIN != '' }}
+        run: echo "${{ vars.CUSTOM_DOMAIN }}" > out/CNAME
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

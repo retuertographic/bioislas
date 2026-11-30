@@ -3,6 +3,7 @@
 import Script from "next/script";
 import { useEffect } from "react";
 import { withBase } from "@/lib/base";
+import { loadGa4 } from "@/lib/analytics";
 
 /**
  * Banner y panel de preferencias de cookies mediante un script de terceros:
@@ -23,6 +24,7 @@ const COOKIECONSENT_JS = `https://cdn.jsdelivr.net/gh/orestbida/cookieconsent@${
 type CookieConsentApi = {
   run: (config: unknown) => Promise<void>;
   showPreferences: () => void;
+  acceptedCategory: (category: string) => boolean;
 };
 
 declare global {
@@ -37,7 +39,12 @@ let started = false;
 function runConsent() {
   if (started || !window.CookieConsent) return;
   started = true;
+  const maybeLoadAnalytics = () => {
+    if (window.CookieConsent?.acceptedCategory("analytics")) loadGa4();
+  };
   window.CookieConsent.run({
+    onConsent: maybeLoadAnalytics,
+    onChange: maybeLoadAnalytics,
     guiOptions: {
       consentModal: { layout: "box wide", position: "bottom left", equalWeightButtons: true, flipButtons: false },
       preferencesModal: { layout: "box", equalWeightButtons: true, flipButtons: false },

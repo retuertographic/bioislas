@@ -57,6 +57,12 @@ export const site = {
    */
   crmWebhook: "",
 
+  /** ID de medición de Google Analytics 4 (G-XXXXXXXXXX). Solo se carga con consentimiento. */
+  ga4Id: "",
+
+  /** Código de verificación de Google Search Console (meta google-site-verification). */
+  gscVerification: "",
+
   contacts: {
     comercial: {
       label: "Comercial",

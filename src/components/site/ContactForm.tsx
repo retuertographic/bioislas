@@ -6,6 +6,7 @@ import { CheckCircle2 } from "lucide-react";
 import { providers } from "@/lib/providers";
 import { site } from "@/lib/site";
 import { whatsappUrl } from "@/lib/whatsapp";
+import { track } from "@/lib/analytics";
 import { WhatsAppIcon } from "./FloatingActions";
 import { cn } from "@/lib/utils";
 
@@ -87,8 +88,7 @@ export function ContactForm({ provider, compact = false, submitLabel = "Enviar",
     ].filter((l): l is string => l !== null);
     const url = whatsappUrl(lines.join("\n"));
 
-    window.dataLayer = window.dataLayer || [];
-    window.dataLayer.push({ event: "form_submit_whatsapp", proveedor: payload.proveedor });
+    track("form_submit_whatsapp", { proveedor: payload.proveedor, pagina: window.location.pathname });
 
     // Copia opcional al CRM (p. ej. Chat CRM / Make) si se configura un webhook.
     if (site.crmWebhook) {

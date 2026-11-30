@@ -2,6 +2,7 @@
 
 import { ExternalLink } from "lucide-react";
 import type { ReactNode } from "react";
+import { track } from "@/lib/analytics";
 
 /**
  * Enlace a la web oficial de un proveedor: abre en pestaña nueva y registra
@@ -25,8 +26,7 @@ export function OutboundLink({
       rel="noopener"
       className={className}
       onClick={() => {
-        window.dataLayer = window.dataLayer || [];
-        window.dataLayer.push({ event: "provider_outbound_click", provider, url: href });
+        track("provider_outbound_click", { provider, url: href });
       }}
     >
       {children}

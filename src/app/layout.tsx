@@ -5,8 +5,9 @@ import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { FloatingActions } from "@/components/site/FloatingActions";
 import { COOKIECONSENT_CSS, CookieConsent } from "@/components/site/CookieConsent";
+import { ClickTracker } from "@/components/site/ClickTracker";
 import { site } from "@/lib/site";
-import { withBase } from "@/lib/base";
+import { isPreview, withBase } from "@/lib/base";
 
 const montserrat = Montserrat({
   variable: "--font-montserrat",
@@ -23,6 +24,8 @@ const cormorant = Cormorant_Garamond({
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
+  ...(isPreview ? { robots: { index: false, follow: true } } : {}),
+  ...(site.gscVerification ? { verification: { google: site.gscVerification } } : {}),
   title: {
     default: "Bioislas Gourmet · Producto de alta gama en Canarias",
     template: "%s",
@@ -65,6 +68,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <Footer />
         <FloatingActions />
         <CookieConsent />
+        <ClickTracker />
       </body>
     </html>
   );
