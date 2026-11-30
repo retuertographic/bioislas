@@ -8,7 +8,8 @@
  *
  * Logos: guardar en /public/img/proveedores/<slug>.(svg|webp|png) y rellenar `logo`
  * (y `logoShowsName`). Sin logo se muestra el nombre tipográfico.
- * Recibidos: Balfegó, Amélie.
+ * Balfegó: logo enviado por el cliente. Resto: extraídos de los catálogos
+ * oficiales de cada casa (docs/design-references/proveedores).
  */
 
 export type ProviderFamily = "mar" | "tierra";
@@ -79,6 +80,8 @@ export const providers: Provider[] = [
     ],
     formLead: "¿Bogavante o vieira para tu carta? Cuéntanos qué necesitas.",
     url: "https://premiumshellfish.com/",
+    logo: "/img/proveedores/premium-shellfish.webp",
+    logoShowsName: true,
     seoTitle: "Bogavante y vieira MSC en Canarias · Bioislas Gourmet",
     seoDescription:
       "Bogavante y vieira Premium Shellfish con certificación MSC para la alta cocina de Canarias. Pide información.",
@@ -103,6 +106,8 @@ export const providers: Provider[] = [
     ],
     formLead: "¿Quieres probar los carpaccios y tartares de Marufina?",
     url: "https://marufina.com/",
+    logo: "/img/proveedores/marufina.webp",
+    logoShowsName: true,
     seoTitle: "Marisco Marufina en Canarias · Bioislas Gourmet",
     seoDescription:
       "Mariscos del Mediterráneo, carpaccios y tartares Marufina para hostelería en Canarias.",
@@ -122,9 +127,8 @@ export const providers: Provider[] = [
     ],
     formLead: "¿Ostras Amélie en tu carta? Te informamos.",
     url: "https://huitresamelie.com/",
-    // Logo recibido en baja resolución (233×90 px): pedir versión vectorial.
-    logo: "/img/proveedores/amelie.png",
-    logoShowsName: false,
+    logo: "/img/proveedores/amelie.webp",
+    logoShowsName: true,
     seoTitle: "Ostras Amélie en Canarias · Bioislas Gourmet",
     seoDescription:
       "Ostras francesas Amélie para la alta cocina de Canarias. Tradición ostrícola renovada. Pide información.",
@@ -144,6 +148,8 @@ export const providers: Provider[] = [
     ],
     formLead: "¿Qué piezas de ibérico necesitas? Cuéntanos.",
     url: "https://beher.com/",
+    logo: "/img/proveedores/beher.webp",
+    logoShowsName: true,
     seoTitle: "Ibérico BEHER en Canarias · Bioislas Gourmet",
     seoDescription:
       "Cerdo ibérico 100 % BEHER, también ecológico, para hostelería en Canarias. Piezas para cocina y para corte.",
@@ -164,6 +170,8 @@ export const providers: Provider[] = [
     ],
     formLead: "¿Buscas un corte concreto? Te ayudamos a encontrarlo.",
     url: "https://iberdeli.es/",
+    logo: "/img/proveedores/iberdeli.webp",
+    logoShowsName: true,
     seoTitle: "Wagyu y carnes selectas Iberdeli · Bioislas Gourmet",
     seoDescription:
       "Wagyu japonés y carnes selectas Iberdeli para la hostelería de Canarias. Cortes para cocina de autor.",

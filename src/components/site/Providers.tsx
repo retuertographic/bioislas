@@ -14,7 +14,7 @@ export function ProviderLogo({ provider, className }: { provider: Provider; clas
       <img
         src={provider.logo}
         alt={`Logotipo de ${provider.name}`}
-        className={cn("max-h-28 w-auto object-contain mix-blend-multiply", className)}
+        className={cn("max-h-28 max-w-[78%] w-auto object-contain mix-blend-multiply", className)}
         loading="lazy"
         decoding="async"
       />
