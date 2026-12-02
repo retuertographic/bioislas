@@ -44,14 +44,14 @@ export const site = {
   },
 
   address: {
-    street: "[Dirección]",
-    postalCode: "[C. P.]",
-    locality: "[Localidad]",
+    street: "Polígono Industrial Valle de Güímar, Manzana 13, Parcela 20",
+    postalCode: "38500",
+    locality: "Güímar",
     region: "Canarias",
     country: "ES",
   },
 
-  hours: "[Horario de atención]",
+  hours: "De 9:00 a 17:00",
 
   /**
    * Número de WhatsApp en formato internacional (p. ej. "34600000000"). Recibe los
@@ -82,8 +82,8 @@ export const site = {
     logistica: {
       label: "Logística",
       description: "Pedidos y entregas.",
-      phoneDisplay: "[Teléfono logística]",
-      tel: "",
+      phoneDisplay: "+34 659 94 06 84",
+      tel: "+34659940684",
       email: "[logistica@bioislasgourmet.es]",
     },
   } satisfies Record<string, ContactChannel>,

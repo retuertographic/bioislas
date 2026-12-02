@@ -6,6 +6,7 @@ import { commonFaqs, familyLabel, getProvider, providers } from "@/lib/providers
 import { site } from "@/lib/site";
 import { ProductTile, ProviderGrid, ProviderLogo } from "@/components/site/Providers";
 import { OutboundLink } from "@/components/site/OutboundLink";
+import { CatalogDownload } from "@/components/site/CatalogDownload";
 import { ContactForm } from "@/components/site/ContactForm";
 import { cn } from "@/lib/utils";
 import { Breadcrumbs, JsonLd, LeafDecor, SectionHeading } from "@/components/site/Sections";
@@ -90,6 +91,7 @@ export default async function ProviderPage({ params }: { params: Promise<Params>
               <OutboundLink href={p.url} provider={p.name} className="btn btn-outline">
                 Visitar la web de {p.name}
               </OutboundLink>
+              <CatalogDownload provider={p} className="btn-dark" />
             </div>
             <ShareButtons
               className="mt-8"
@@ -170,9 +172,12 @@ export default async function ProviderPage({ params }: { params: Promise<Params>
         <div className="container-site">
           <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
             <SectionHeading eyebrow="Productos destacados" id="productos-title" title="Para tu carta" />
-            <OutboundLink href={p.url} provider={p.name} className="link-arrow">
-              Ver catálogo completo en la web de {p.name}
-            </OutboundLink>
+            <div className="flex flex-col items-start gap-4 md:items-end">
+              <CatalogDownload provider={p} className="btn-primary" />
+              <OutboundLink href={p.url} provider={p.name} className="link-arrow">
+                Ver más en la web de {p.name}
+              </OutboundLink>
+            </div>
           </div>
           <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {p.products.map((prod) => (

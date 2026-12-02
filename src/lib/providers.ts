@@ -58,6 +58,8 @@ export type Provider = {
   /** Intro del formulario. */
   formLead: string;
   url: string;
+  /** Catálogo oficial en PDF para descargar (en /public/catalogos). */
+  catalog: { file: string; pages: number; sizeMb: string };
   logo?: string;
   /** true si el logo ya incluye el nombre de la casa (si no, se muestra el nombre debajo). */
   logoShowsName?: boolean;
@@ -102,6 +104,7 @@ export const providers: Provider[] = [
     ],
     formLead: "¿Te interesa el atún rojo Balfegó? Te enviamos información y condiciones.",
     url: "https://balfego.com/",
+    catalog: { file: "/catalogos/catalogo-balfego.pdf", pages: 17, sizeMb: "2,7" },
     logo: "/img/proveedores/balfego.webp",
     logoShowsName: true,
     seoTitle: "Atún rojo Balfegó en Canarias · Bioislas Gourmet",
@@ -139,6 +142,7 @@ export const providers: Provider[] = [
     ],
     formLead: "¿Bogavante o vieira para tu carta? Cuéntanos qué necesitas.",
     url: "https://premiumshellfish.com/",
+    catalog: { file: "/catalogos/catalogo-premium-shellfish.pdf", pages: 13, sizeMb: "3,6" },
     logo: "/img/proveedores/premium-shellfish.webp",
     logoShowsName: true,
     seoTitle: "Bogavante y vieira Premium Shellfish · Bioislas Gourmet",
@@ -176,6 +180,7 @@ export const providers: Provider[] = [
     ],
     formLead: "¿Quieres probar los carpaccios y tartares de Marufina?",
     url: "https://marufina.com/",
+    catalog: { file: "/catalogos/catalogo-marufina.pdf", pages: 32, sizeMb: "3,7" },
     logo: "/img/proveedores/marufina.webp",
     logoShowsName: true,
     seoTitle: "Marisco Marufina en Canarias · Bioislas Gourmet",
@@ -212,6 +217,7 @@ export const providers: Provider[] = [
     ],
     formLead: "¿Ostras Amélie en tu carta? Te informamos.",
     url: "https://huitresamelie.com/",
+    catalog: { file: "/catalogos/catalogo-amelie.pdf", pages: 13, sizeMb: "1,8" },
     logo: "/img/proveedores/amelie.webp",
     logoShowsName: true,
     seoTitle: "Ostras Amélie en Canarias · Bioislas Gourmet",
@@ -249,6 +255,7 @@ export const providers: Provider[] = [
     ],
     formLead: "¿Qué piezas de ibérico necesitas? Cuéntanos.",
     url: "https://beher.com/",
+    catalog: { file: "/catalogos/catalogo-beher.pdf", pages: 20, sizeMb: "4,2" },
     logo: "/img/proveedores/beher.webp",
     logoShowsName: true,
     seoTitle: "Ibérico BEHER en Canarias · Bioislas Gourmet",
@@ -285,6 +292,7 @@ export const providers: Provider[] = [
     ],
     formLead: "¿Buscas un corte concreto? Te ayudamos a encontrarlo.",
     url: "https://iberdeli.es/",
+    catalog: { file: "/catalogos/catalogo-iberdeli.pdf", pages: 36, sizeMb: "2,6" },
     logo: "/img/proveedores/iberdeli.webp",
     logoShowsName: true,
     seoTitle: "Wagyu y carnes selectas Iberdeli · Bioislas Gourmet",

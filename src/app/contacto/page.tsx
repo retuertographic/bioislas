@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Clock, MapPin } from "lucide-react";
+import { Clock, MapPin, Phone } from "lucide-react";
 import { isPending, site } from "@/lib/site";
 import { organizationSchema } from "@/lib/schema";
 import { ContactForm } from "@/components/site/ContactForm";
@@ -77,11 +77,21 @@ export default function ContactPage() {
             <ul className="space-y-4 text-[1.02rem]">
               <li className="flex gap-3">
                 <MapPin aria-hidden="true" className="mt-1 size-5 shrink-0 text-leaf" />
-                <span>{fullAddress}</span>
+                <span>
+                  <strong className="font-semibold text-ink">{site.name}</strong>
+                  <br />
+                  {fullAddress}
+                </span>
               </li>
               <li className="flex gap-3">
                 <Clock aria-hidden="true" className="mt-1 size-5 shrink-0 text-leaf" />
                 <span>{site.hours}</span>
+              </li>
+              <li className="flex gap-3">
+                <Phone aria-hidden="true" className="mt-1 size-5 shrink-0 text-leaf" />
+                <a href={`tel:${logistica.tel}`} className="underline-offset-4 hover:text-leaf hover:underline">
+                  {logistica.phoneDisplay}
+                </a>
               </li>
             </ul>
             {/* Mapa sin cookies de terceros: se abre en Google Maps bajo demanda */}
