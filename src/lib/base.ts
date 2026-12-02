@@ -6,10 +6,11 @@
 export const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
 /**
- * true en la vista previa de GitHub Pages (subcarpeta): se marca como noindex
- * para que Google indexe solo el dominio definitivo.
+ * true fuera del dominio definitivo del cliente (subcarpeta de GitHub Pages o
+ * subdominio de la agencia): la web se marca como noindex para que Google
+ * indexe solo bioislasgourmet.es.
  */
-export const isPreview = basePath !== "";
+export const isPreview = basePath !== "" || process.env.NEXT_PUBLIC_NOINDEX === "1";
 
 /** Añade el prefijo a una ruta absoluta de /public ("/img/..."). */
 export function withBase(path: string): string {

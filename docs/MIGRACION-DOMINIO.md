@@ -1,16 +1,15 @@
 # Migración a bioislasgourmet.es (cambio pendiente)
 
-**Estado actual:** la web se publica en https://retuertographic.github.io/bioislas/ (GitHub Pages). Canónicas, sitemap, datos estructurados y tarjetas para compartir (imagen incluida) usan esa dirección, y las vistas previas funcionan ya al compartir en WhatsApp, Facebook, LinkedIn, Telegram o X.
+**Estado actual:** la web se publica en https://bioislas.retuertographicdesign.com/ (GitHub Pages con el subdominio de la agencia; registro CNAME `bioislas` → `retuertographic.github.io` en SiteGround). Canónicas, sitemap, datos estructurados y tarjetas para compartir usan esa dirección, y la web lleva `noindex` para que Google solo indexe el dominio definitivo del cliente.
 
-**La migración no requiere tocar código.** Toda la web depende de una sola variable del repositorio, `CUSTOM_DOMAIN`.
+**La migración no requiere tocar código.** El dominio sale de la variable de repositorio `CUSTOM_DOMAIN`; si no existe, se usa el subdominio de la agencia.
 
-| | Sin `CUSTOM_DOMAIN` (hoy) | Con `CUSTOM_DOMAIN=bioislasgourmet.es` |
+| | Hoy (sin `CUSTOM_DOMAIN`) | Con `CUSTOM_DOMAIN=bioislasgourmet.es` |
 | --- | --- | --- |
-| Dirección pública (`NEXT_PUBLIC_SITE_URL`) | https://retuertographic.github.io/bioislas | https://bioislasgourmet.es |
-| Subcarpeta (`NEXT_PUBLIC_BASE_PATH`) | `/bioislas` | ninguna |
-| Canónicas, sitemap, Open Graph, datos estructurados | github.io | bioislasgourmet.es |
-| Indexación en Google | `noindex` (vista previa) | indexable |
-| Archivo `CNAME` | no | sí, se genera solo |
+| Dirección pública (`NEXT_PUBLIC_SITE_URL`) | https://bioislas.retuertographicdesign.com | https://bioislasgourmet.es |
+| Canónicas, sitemap, Open Graph, datos estructurados | subdominio de la agencia | bioislasgourmet.es |
+| Indexación en Google | `noindex` | indexable |
+| Archivo `CNAME` | bioislas.retuertographicdesign.com | bioislasgourmet.es |
 
 ## Pasos el día de la migración
 
@@ -25,8 +24,8 @@
 
 ## Qué pasa con los enlaces ya compartidos
 
-GitHub Pages redirige automáticamente `retuertographic.github.io/bioislas/...` al dominio propio cuando este está configurado, así que los enlaces compartidos antes de la migración siguen funcionando.
+Al cambiar el dominio en Settings → Pages, GitHub redirige `retuertographic.github.io/bioislas/...` al nuevo dominio. Los enlaces ya compartidos con el subdominio de la agencia no se redirigen solos: para conservarlos, deja una redirección 301 de `bioislas.retuertographicdesign.com` a `bioislasgourmet.es` en SiteGround.
 
 ## Si algo falla
 
-Borrar la variable `CUSTOM_DOMAIN` y quitar el dominio en Settings → Pages, y relanzar la publicación: la web vuelve a la dirección de GitHub tal y como está hoy.
+Borrar la variable `CUSTOM_DOMAIN`, volver a poner `bioislas.retuertographicdesign.com` en Settings → Pages y relanzar la publicación: la web vuelve al subdominio de la agencia.

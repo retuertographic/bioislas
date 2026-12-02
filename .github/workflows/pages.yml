@@ -11,6 +11,9 @@ permissions:
   pages: write
   id-token: write
 
+env:
+  SITE_DOMAIN: ${{ vars.CUSTOM_DOMAIN || 'bioislas.retuertographicdesign.com' }}
+
 concurrency:
   group: pages
   cancel-in-progress: true
@@ -25,16 +28,16 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      # Sin dominio propio: vista previa en /bioislas (noindex).
-      # Con la variable de repositorio CUSTOM_DOMAIN (p. ej. bioislasgourmet.es):
-      # se publica en la raíz del dominio y se indexa.
+      # Dominio de publicación: la variable de repositorio CUSTOM_DOMAIN si existe
+      # (p. ej. bioislasgourmet.es el día de la migración); si no, el subdominio
+      # de la agencia. Solo el dominio definitivo del cliente se indexa en Google.
       - run: npm run build
         env:
-          NEXT_PUBLIC_BASE_PATH: ${{ vars.CUSTOM_DOMAIN == '' && '/bioislas' || '' }}
-          NEXT_PUBLIC_SITE_URL: ${{ vars.CUSTOM_DOMAIN != '' && format('https://{0}', vars.CUSTOM_DOMAIN) || 'https://retuertographic.github.io/bioislas' }}
+          NEXT_PUBLIC_BASE_PATH: ""
+          NEXT_PUBLIC_SITE_URL: https://${{ env.SITE_DOMAIN }}
+          NEXT_PUBLIC_NOINDEX: ${{ env.SITE_DOMAIN != 'bioislasgourmet.es' && '1' || '' }}
       - run: touch out/.nojekyll
-      - if: ${{ vars.CUSTOM_DOMAIN != '' }}
-        run: echo "${{ vars.CUSTOM_DOMAIN }}" > out/CNAME
+      - run: echo "${{ env.SITE_DOMAIN }}" > out/CNAME
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
@@ -62,4 +65,4 @@ jobs:
       - name: Esperar a que la CDN de GitHub Pages sirva la nueva versión
         run: sleep 45
       - name: Comprobar vistas previas al compartir
-        run: node scripts/check-share-previews.mjs "${{ vars.CUSTOM_DOMAIN != '' && format('https://{0}', vars.CUSTOM_DOMAIN) || 'https://retuertographic.github.io/bioislas' }}"
+        run: node scripts/check-share-previews.mjs "https://${{ env.SITE_DOMAIN }}"

@@ -2,7 +2,7 @@
 
 Resumen completo de la migración, con la tabla de qué cambia: [../MIGRACION-DOMINIO.md](../MIGRACION-DOMINIO.md).
 
-Mientras la web esté solo en `retuertographic.github.io/bioislas/` lleva la etiqueta `noindex`, para que Google no indexe una copia de prueba. **Hasta que no se publique en bioislasgourmet.es no empezará a posicionar.**
+Mientras la web esté en el subdominio de la agencia (`bioislas.retuertographicdesign.com`) lleva la etiqueta `noindex`, para que Google no indexe una copia de prueba. **Hasta que no se publique en bioislasgourmet.es no empezará a posicionar.**
 
 ## Paso 1 · DNS en StackCP (Manage DNS del dominio bioislasgourmet.es)
 

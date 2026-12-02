@@ -4,14 +4,14 @@
  * web publicada, tal como las leen WhatsApp, Facebook, LinkedIn, Telegram o X.
  *
  * Uso:  node scripts/check-share-previews.mjs [URL base]
- *       (por defecto, https://retuertographic.github.io/bioislas)
+ *       (por defecto, https://bioislas.retuertographicdesign.com)
  *
  * Para cada página verifica: og:title, og:description, og:url (= la página),
  * og:image absoluta que responde 200, es JPEG, mide 1200×630 y pesa < 300 KB,
  * y twitter:card = summary_large_image. Sale con código 1 si algo falla.
  */
 
-const base = (process.argv[2] || "https://retuertographic.github.io/bioislas").replace(/\/$/, "");
+const base = (process.argv[2] || "https://bioislas.retuertographicdesign.com").replace(/\/$/, "");
 const pages = [
   "/",
   "/sobre-nosotros/",

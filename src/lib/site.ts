@@ -21,7 +21,7 @@ export const site = {
   shortName: "Bioislas",
   /**
    * Dirección pública de la web, sin "/" final. La fija la publicación:
-   * hoy https://retuertographic.github.io/bioislas y, tras la migración,
+   * hoy https://bioislas.retuertographicdesign.com y, tras la migración,
    * https://bioislasgourmet.es (ver docs/MIGRACION-DOMINIO.md).
    * Se usa en canónicas, sitemap, datos estructurados y tarjetas para compartir.
    */

@@ -26,7 +26,7 @@ npm run build   # genera la web estática en /out (se sube tal cual al hosting)
 
 ## Publicación
 
-- Hoy: https://retuertographic.github.io/bioislas/ (GitHub Pages, se publica sola en cada cambio).
+- Hoy: https://bioislas.retuertographicdesign.com/ (GitHub Pages con subdominio de la agencia, `noindex`; se publica sola en cada cambio).
 - Migración a bioislasgourmet.es: **pendiente**, sin cambios de código. Ver [docs/MIGRACION-DOMINIO.md](docs/MIGRACION-DOMINIO.md).
 - `npm run test:share [URL]` comprueba las vistas previas al compartir (imagen, título, URL). Se ejecuta también tras cada publicación.
 
