@@ -17,6 +17,12 @@ export function organizationSchema() {
     slogan: site.tagline,
     foundingDate: String(site.foundingYear),
     areaServed: { "@type": "AdministrativeArea", name: "Canarias" },
+    openingHoursSpecification: {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      opens: "09:00",
+      closes: "17:00",
+    },
     ...(tel ? { telephone: tel } : {}),
     ...(!isPending(email) ? { email } : {}),
     ...(!isPending(site.address.street)

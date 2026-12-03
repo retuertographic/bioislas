@@ -51,7 +51,7 @@ export const site = {
     country: "ES",
   },
 
-  hours: "Horario de 9 a 17 h",
+  hours: "De lunes a viernes, de 9 a 17 h",
 
   /**
    * Número de WhatsApp en formato internacional (p. ej. "34600000000"). Recibe los
