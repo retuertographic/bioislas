@@ -7,7 +7,8 @@
  *       (por defecto, https://bioislas.retuertographicdesign.com)
  *
  * Para cada página verifica: og:title, og:description, og:url (= la página),
- * og:image absoluta que responde 200, es JPEG, mide 1200×630 y pesa < 300 KB,
+ * og:image absolutas (foto de la página y/o logotipo) que responden 200, son JPEG,
+ * miden 1200×630 y pesan < 300 KB, el logotipo como imagen de reserva,
  * y twitter:card = summary_large_image. Sale con código 1 si algo falla.
  */
 
@@ -23,6 +24,10 @@ const pages = [
   "/proveedores/beher/",
   "/proveedores/iberdeli/",
   "/contacto/",
+  "/aviso-legal/",
+  "/privacidad/",
+  "/cookies/",
+  "/portal-transparencia/",
 ];
 const UA = "facebookexternalhit/1.1 (+http://www.facebook.com/externalhit_uatext.php) WhatsApp/2";
 const MAX_BYTES = 300 * 1024;
@@ -82,30 +87,37 @@ for (const path of pages) {
   if (og.url !== url) errors.push(`og:url distinto (${og.url || "vacío"})`);
   if (og.card !== "summary_large_image") errors.push(`twitter:card = ${og.card || "vacío"}`);
 
-  let img = "—";
-  if (!/^https:\/\//.test(og.image)) {
-    errors.push("og:image no es una URL https absoluta");
-  } else {
-    const ir = await fetchWithRetry(og.image);
+  // Todas las og:image: la foto de la página (si la tiene) y el logotipo de reserva.
+  const images = [...html.matchAll(/<meta[^>]+property="og:image"[^>]+content="([^"]*)"/gi)].map((m) => m[1]);
+  if (!images.length) errors.push("sin og:image");
+  if (!images.some((u) => u.endsWith("/img/og/logo.jpg"))) errors.push("falta el logotipo como imagen de reserva");
+  if (!/Bioislas Gourmet/.test(og.title)) errors.push("el título no incluye «Bioislas Gourmet»");
+  const imgInfo = [];
+  for (const src of images) {
+    if (!/^https:\/\//.test(src)) {
+      errors.push(`og:image no es una URL https absoluta (${src})`);
+      continue;
+    }
+    const ir = await fetchWithRetry(src);
     const type = ir.headers.get("content-type") || "";
     const buf = Buffer.from(await ir.arrayBuffer());
     const size = jpegSize(buf);
-    img = `${ir.status} · ${type} · ${size ? `${size.width}×${size.height}` : "?"} · ${Math.round(buf.length / 1024)} KB`;
-    if (!ir.ok) errors.push(`imagen ${ir.status}`);
+    imgInfo.push(`${src.split("/").pop()}: ${ir.status} · ${size ? `${size.width}×${size.height}` : "?"} · ${Math.round(buf.length / 1024)} KB`);
+    if (!ir.ok) errors.push(`imagen ${ir.status} (${src})`);
     if (!type.includes("image/jpeg")) errors.push(`imagen no es JPEG (${type})`);
-    if (!size || size.width !== 1200 || size.height !== 630) errors.push("imagen no mide 1200×630");
-    if (buf.length > MAX_BYTES) errors.push("imagen de más de 300 KB (WhatsApp podría no mostrarla)");
+    if (!size || size.width !== 1200 || size.height !== 630) errors.push(`imagen no mide 1200×630 (${src})`);
+    if (buf.length > MAX_BYTES) errors.push(`imagen de más de 300 KB, WhatsApp podría no mostrarla (${src})`);
   }
+  const img = imgInfo.join(" | ") || "—";
 
   if (errors.length) failures++;
-  rows.push({ path, ok: errors.length === 0, title: og.title, image: og.image, img, errors });
+  rows.push({ path, ok: errors.length === 0, title: og.title, image: images[0] || "—", img, errors });
 }
 
 for (const r of rows) {
   console.log(`${r.ok ? "✔" : "✘"} ${r.path}`);
   console.log(`    título: ${r.title}`);
-  console.log(`    imagen: ${r.image}`);
-  console.log(`            ${r.img}`);
+  console.log(`    imágenes: ${r.img}`);
   for (const e of r.errors) console.log(`    ERROR: ${e}`);
 }
 console.log(`\n${rows.length - failures}/${rows.length} páginas con vista previa correcta en ${base}`);

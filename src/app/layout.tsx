@@ -7,6 +7,7 @@ import { FloatingActions } from "@/components/site/FloatingActions";
 import { COOKIECONSENT_CSS, CookieConsent } from "@/components/site/CookieConsent";
 import { ClickTracker } from "@/components/site/ClickTracker";
 import { site } from "@/lib/site";
+import { OG_LOGO } from "@/lib/seo";
 import { isPreview, withBase } from "@/lib/base";
 
 const montserrat = Montserrat({
@@ -37,7 +38,11 @@ export const metadata: Metadata = {
     type: "website",
     locale: "es_ES",
     siteName: site.name,
-    images: [{ url: `${site.url}/img/og/bioislas.jpg`, width: 1200, height: 630, alt: "Bioislas Gourmet, producto de alta gama en Canarias" }],
+    images: [{ url: `${site.url}${OG_LOGO.path}`, width: 1200, height: 630, type: "image/jpeg", alt: OG_LOGO.alt }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    images: [{ url: `${site.url}${OG_LOGO.path}`, alt: OG_LOGO.alt }],
   },
   icons: { icon: withBase("/icon.svg") },
 };

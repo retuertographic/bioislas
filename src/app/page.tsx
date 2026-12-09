@@ -17,6 +17,8 @@ export const metadata: Metadata = pageMeta({
   description:
     "Proveedor gourmet para hostelería en Canarias desde 2009: atún rojo Balfegó, ostras Amélie, ibérico BEHER, wagyu japonés y más. Para chefs y hoteles 5★.",
   path: "/",
+  image: "/img/og/bioislas.jpg",
+  imageAlt: "Tartar de marisco sobre aguacate, plato de alta cocina",
 });
 
 const pillars = [

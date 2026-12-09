@@ -10,6 +10,8 @@ export const metadata: Metadata = pageMeta({
   description:
     "Proveedor de la alta cocina en Canarias desde 2009. Cómo seleccionamos cada casa y cómo servimos: fresco, ultracongelado y cadena de frío de principio a fin.",
   path: "/sobre-nosotros/",
+  image: "/img/og/sobre-nosotros.jpg",
+  imageAlt: "Cocinero abriendo un carpaccio de marisco en una cocina profesional",
 });
 
 export default function AboutPage() {

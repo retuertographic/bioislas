@@ -10,6 +10,8 @@ export const metadata: Metadata = pageMeta({
   description:
     "Marisco, atún rojo e ibérico para hostelería: Balfegó, Premium Shellfish, Marufina, Amélie, BEHER e Iberdeli. Seis casas de referencia para la alta cocina de Canarias.",
   path: "/proveedores/",
+  image: "/img/og/bioislas.jpg",
+  imageAlt: "Plato de alta cocina con producto de las casas de Bioislas Gourmet",
 });
 
 const families: ProviderFamily[] = ["mar", "tierra"];
